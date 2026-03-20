@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BALAJI TRAVELS - Your Journey, Our Expertise</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1a202c;
+            background-color: #f7fafc;
+        }
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #000;
+        }
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translateX(-50%) translateY(-50%);
+            z-index: 0;
+            object-fit: cover;
+            opacity: 0.7;
+        }
+        .hero-overlay {
+            background-color: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(2px);
+        }
+        .text-shadow-hero {
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
+        }
+        .scroll-down-arrow {
+            animation: bounce 2s infinite;
+        }
+        .package-card {
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .package-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        .feature-icon {
+            transition: transform 0.3s ease;
+        }
+        .feature-item:hover .feature-icon {
+            transform: scale(1.1);
+        }
+        .testimonial-carousel {
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+        .back-to-top {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            transform: translateY(100px);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .back-to-top.is-visible {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-30px); }
+            60% { transform: translateY(-15px); }
+        }
+        .form-message {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Header & Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white bg-opacity-80 backdrop-blur-sm shadow-lg py-4 transition-all duration-300">
+        <nav class="container mx-auto px-6 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-2 animate-fade-in">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                </svg>
+                <span class="text-2xl font-extrabold text-gray-900">BALAJI TRAVELS</span>
+            </a>
+            <div class="hidden md:flex space-x-8 text-lg font-medium">
+                <a href="#packages" class="text-gray-700 hover:text-blue-600 transition duration-300">Packages</a>
+                <a href="#why-us" class="text-gray-700 hover:text-blue-600 transition duration-300">Why Us</a>
+                <a href="#testimonials" class="text-gray-700 hover:text-blue-600 transition duration-300">Testimonials</a>
+                <a href="#contact" class="text-gray-700 hover:text-blue-600 transition duration-300">Contact</a>
+            </div>
+            <a href="#contact" class="hidden md:block px-6 py-2.5 text-white bg-blue-600 hover:bg-blue-700 rounded-full font-semibold transition duration-300 transform hover:scale-105 shadow-xl">Book Now</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center text-white flex items-center justify-center">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-a-resort-with-a-pool-and-the-ocean-1563-large.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-overlay absolute inset-0"></div>
+        <div class="container mx-auto px-6 relative z-10 flex flex-col items-center">
+            <h1 class="text-5xl md:text-7xl font-extrabold leading-tight mb-4 text-shadow-hero animate-fade-in-up">
+                Unforgettable Journeys Await You.
+            </h1>
+            <p class="text-xl md:text-3xl font-light mb-12 text-shadow-hero animate-fade-in-up" style="animation-delay: 0.5s;">
+                Explore the world with personalized and hassle-free travel packages.
+            </p>
+            <a href="#packages" class="px-10 py-4 bg-yellow-400 text-gray-900 font-bold rounded-full shadow-2xl hover:bg-yellow-500 transition duration-300 transform hover:scale-110 animate-pulse">
+                Discover Packages
+            </a>
+        </div>
+        <a href="#packages" class="absolute bottom-10 animate-bounce transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+        </a>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="py-20 md:py-28 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 text-gray-800">Our Popular Packages</h2>
+            <p class="text-lg text-center text-gray-600 mb-12">Handpicked adventures for the modern explorer.</p>
+            
+            <div id="package-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Package cards will be dynamically generated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section id="why-us" class="py-20 md:py-28 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 text-gray-800">Why Choose BALAJI TRAVELS?</h2>
+            <p class="text-lg text-center text-gray-600 mb-12">We are committed to making your travel dreams a reality.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
+                <div class="p-10 rounded-2xl shadow-xl border border-gray-200 feature-item">
+                    <div class="flex justify-center mb-6">
+                        <svg class="w-16 h-16 text-blue-600 feature-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 text-gray-800">Expert Guidance</h3>
+                    <p class="text-gray-600">Our experienced travel consultants craft the perfect, personalized itinerary for you.</p>
+                </div>
+                <div class="p-10 rounded-2xl shadow-xl border border-gray-200 feature-item">
+                    <div class="flex justify-center mb-6">
+                        <svg class="w-16 h-16 text-blue-600 feature-icon" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm-1 9V6a1 1 0 112 0v5a1 1 0 01-2 0zm-2 5a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" fill-rule="evenodd"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 text-gray-800">Hassle-Free Booking</h3>
+                    <p class="text-gray-600">From flights to hotels, we handle all the details for a stress-free trip.</p>
+                </div>
+                <div class="p-10 rounded-2xl shadow-xl border border-gray-200 feature-item">
+                    <div class="flex justify-center mb-6">
+                        <svg class="w-16 h-16 text-blue-600 feature-icon" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 text-gray-800">24/7 Support</h3>
+                    <p class="text-gray-600">Our team is available round the clock to assist you with any issue during your journey.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 md:py-28 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 text-gray-800">What Our Clients Say</h2>
+            <p class="text-lg text-center text-gray-600 mb-12">Hear from happy travelers who chose us.</p>
+            
+            <div class="relative max-w-4xl mx-auto overflow-hidden">
+                <div id="testimonial-carousel" class="flex transition-transform duration-500 ease-in-out testimonial-carousel">
+                    <!-- Testimonials will be dynamically generated here -->
+                </div>
+                <button id="prev-btn" class="absolute left-0 top-1/2 transform -translate-y-1/2 p-2 bg-white rounded-full shadow-lg hover:bg-gray-200 transition-colors z-20">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                </button>
+                <button id="next-btn" class="absolute right-0 top-1/2 transform -translate-y-1/2 p-2 bg-white rounded-full shadow-lg hover:bg-gray-200 transition-colors z-20">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 md:py-28 bg-gradient-to-br from-blue-600 to-blue-800 text-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">Ready for Your Next Adventure?</h2>
+            <p class="text-lg text-center font-light mb-12">Contact us today to get started on your dream trip.</p>
+            
+            <div class="max-w-xl mx-auto bg-white text-gray-800 p-10 rounded-2xl shadow-2xl">
+                <form id="contact-form" novalidate>
+                    <div class="mb-5">
+                        <label for="name" class="block text-sm font-semibold mb-2">Full Name</label>
+                        <input type="text" id="name" name="name" class="w-full px-5 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-blue-200 transition duration-200" required>
+                    </div>
+                    <div class="mb-5">
+                        <label for="email" class="block text-sm font-semibold mb-2">Email Address</label>
+                        <input type="email" id="email" name="email" class="w-full px-5 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-blue-200 transition duration-200" required>
+                    </div>
+                    <div class="mb-5">
+                        <label for="destination" class="block text-sm font-semibold mb-2">Dream Destination</label>
+                        <input type="text" id="destination" name="destination" class="w-full px-5 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-blue-200 transition duration-200">
+                    </div>
+                    <div class="mb-8">
+                        <label for="message" class="block text-sm font-semibold mb-2">Message</label>
+                        <textarea id="message" name="message" rows="4" class="w-full px-5 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-blue-200 transition duration-200" required></textarea>
+                    </div>
+                    <button type="submit" class="w-full px-8 py-4 bg-blue-600 text-white font-bold rounded-full hover:bg-blue-700 transition duration-300 transform hover:scale-105 shadow-xl">
+                        Send Inquiry
+                    </button>
+                    <p id="form-message" class="form-message mt-6 text-center font-semibold text-green-600 transition-all duration-300 ease-in-out"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-10">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-sm">&copy; 2025 BALAJI TRAVELS. All Rights Reserved.</p>
+            <div class="flex justify-center space-x-6 mt-4 text-sm">
+                <a href="#" class="hover:text-blue-400 transition duration-300">Privacy Policy</a>
+                <a href="#" class="hover:text-blue-400 transition duration-300">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top fixed bottom-8 right-8 z-50 p-3 bg-blue-600 text-white rounded-full shadow-lg hover:bg-blue-700 transition-colors duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+        </svg>
+    </button>
+
+    <script>
+        // Data for dynamic content generation
+        const packages = [
+            {
+                title: "Tropical Paradise Getaway",
+                description: "7 days of sun, sand, and serene beaches in the Maldives.",
+                image: "https://placehold.co/600x400/007bff/ffffff?text=Tropical+Escape",
+                price: "$1,999",
+                features: ["7 Days / 6 Nights", "All-inclusive Resorts", "Private Island Excursions"]
+            },
+            {
+                title: "Himalayan Trekking Expedition",
+                description: "14 days of adventure through the majestic mountains of Nepal.",
+                image: "https://placehold.co/600x400/8b5cf6/ffffff?text=Mountain+Adventure",
+                price: "$2,499",
+                features: ["14 Days / 13 Nights", "Professional Guide", "All Meals & Accommodations"]
+            },
+            {
+                title: "European Grand Tour",
+                description: "10 days exploring the iconic cities of Europe.",
+                image: "https://placehold.co/600x400/34d399/ffffff?text=City+Lights",
+                price: "$2,999",
+                features: ["10 Days / 9 Nights", "Guided City Tours", "Luxury Accommodations"]
+            },
+            {
+                title: "Desert Safari in Dubai",
+                description: "Experience the thrill of dune bashing and a traditional Bedouin dinner.",
+                image: "https://placehold.co/600x400/f59e0b/000000?text=Dubai+Safari",
+                price: "$999",
+                features: ["3 Days / 2 Nights", "Dune Bashing & Sandboarding", "Cultural Dinner & Show"]
+            },
+            {
+                title: "Amazon Rainforest Adventure",
+                description: "Immerse yourself in the world's most biodiverse ecosystem.",
+                image: "https://placehold.co/600x400/10b981/ffffff?text=Amazon+Jungle",
+                price: "$3,500",
+                features: ["5 Days / 4 Nights", "Guided Jungle Treks", "Wildlife Spotting"]
+            },
+            {
+                title: "Cherry Blossom Tour, Japan",
+                description: "Witness the breathtaking beauty of Japan's cherry blossom season.",
+                image: "https://placehold.co/600x400/ec4899/ffffff?text=Cherry+Blossoms",
+                price: "$2,750",
+                features: ["8 Days / 7 Nights", "Cultural Excursions", "Bullet Train Travel"]
+            }
+        ];
+
+        const testimonials = [
+            {
+                quote: "Balaji Travels made our family vacation to Europe seamless and magical. Their attention to detail and professional service were beyond our expectations. We can't wait to book our next trip with them!",
+                name: "John Doe",
+                role: "Family Traveler",
+                image: "https://placehold.co/60x60/d1d5db/000000?text=JD"
+            },
+            {
+                quote: "As an avid trekker, I needed a team that understood the complexities of a Himalayan expedition. Balaji Travels provided a package that was not only thrilling but also incredibly safe. A truly unforgettable experience!",
+                name: "Alex J.",
+                role: "Adventure Seeker",
+                image: "https://placehold.co/60x60/d1d5db/000000?text=AJ"
+            },
+            {
+                quote: "The European Grand Tour was an absolute dream. Every city was a new adventure, and everything was perfectly organized. I highly recommend Balaji Travels for their exceptional service.",
+                name: "Sarah M.",
+                role: "Solo Traveler",
+                image: "https://placehold.co/60x60/d1d5db/000000?text=SM"
+            }
+        ];
+
+        // Functions to generate dynamic HTML
+        function generatePackageCards() {
+            const container = document.getElementById('package-container');
+            container.innerHTML = packages.map(pkg => `
+                <div class="package-card bg-white rounded-2xl shadow-xl overflow-hidden">
+                    <img src="${pkg.image}" alt="${pkg.title}" class="w-full h-56 object-cover">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-3">${pkg.title}</h3>
+                        <p class="text-gray-600 mb-5">${pkg.description}</p>
+                        <ul class="text-gray-500 text-sm space-y-2 mb-6">
+                            ${pkg.features.map(f => `
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 mr-2 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" fill-rule="evenodd"></path></svg> 
+                                    <span>${f}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-2xl font-bold text-blue-600">${pkg.price}</span>
+                            <a href="#contact" class="px-6 py-3 bg-blue-600 text-white rounded-full font-semibold hover:bg-blue-700 transition duration-300 transform hover:scale-105">Explore</a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function generateTestimonials() {
+            const container = document.getElementById('testimonial-carousel');
+            container.innerHTML = testimonials.map(t => `
+                <div class="flex-shrink-0 w-full p-8 md:p-10 bg-white rounded-2xl shadow-xl border border-gray-200">
+                    <p class="text-gray-700 text-xl md:text-2xl italic mb-8">"${t.quote}"</p>
+                    <div class="flex items-center">
+                        <img src="${t.image}" alt="${t.name}" class="w-16 h-16 rounded-full mr-4 object-cover">
+                        <div>
+                            <p class="font-bold text-lg text-gray-800">${t.name}</p>
+                            <p class="text-sm text-gray-500">${t.role}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initialize dynamic content
+        document.addEventListener('DOMContentLoaded', () => {
+            generatePackageCards();
+            generateTestimonials();
+            setupTestimonialCarousel();
+        });
+
+        // Testimonial Carousel Logic
+        function setupTestimonialCarousel() {
+            const carousel = document.getElementById('testimonial-carousel');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const testimonialWidth = carousel.children[0].offsetWidth + 40; // Card width + gap
+
+            nextBtn.addEventListener('click', () => {
+                carousel.scrollBy({ left: testimonialWidth, behavior: 'smooth' });
+            });
+
+            prevBtn.addEventListener('click', () => {
+                carousel.scrollBy({ left: -testimonialWidth, behavior: 'smooth' });
+            });
+        }
+
+        // Form Submission Logic (no backend)
+        document.getElementById('contact-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const formMessage = document.getElementById('form-message');
+            const form = event.target;
+            
+            // Check for basic validation
+            const inputs = form.querySelectorAll('input, textarea');
+            let allValid = true;
+            inputs.forEach(input => {
+                if (input.required && !input.value.trim()) {
+                    allValid = false;
+                    input.style.borderColor = '#ef4444'; // Red border for invalid
+                    input.addEventListener('input', () => input.style.borderColor = '#e5e7eb', { once: true });
+                }
+            });
+
+            if (!allValid) {
+                formMessage.textContent = 'Please fill out all required fields.';
+                formMessage.style.display = 'block';
+                formMessage.style.color = '#ef4444';
+                return;
+            }
+
+            // Simulate successful submission
+            formMessage.textContent = 'Thank you for your inquiry! We will get back to you shortly.';
+            formMessage.style.display = 'block';
+            formMessage.style.color = '#10b981';
+            
+            setTimeout(() => {
+                form.reset();
+                formMessage.style.display = 'none';
+            }, 3000);
+        });
+
+        // Back to Top Button Logic
+        const backToTopBtn = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('is-visible');
+            } else {
+                backToTopBtn.classList.remove('is-visible');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
